@@ -121,6 +121,66 @@
         </div>
       </div>
     </section>
+
+    <!-- BAGIAN BARU: PAKET PENYIMPANAN KELUARGA YANG PRIVAT -->
+    <section class="section" style="background:var(--c-bg);border-top:1px solid var(--c-line);" id="section-penyimpanan-privat">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:32px;">
+          <span class="section-eyebrow">PRIVASI SEJAK AWAL</span>
+          <h2 class="section-title">Paket Penyimpanan Keluarga yang Privat</h2>
+          <p class="section-desc">Foto dan video kenangan Anda tersimpan dengan enkripsi, tanpa iklan, dan tanpa dipakai untuk melatih AI. Pilih kapasitas yang sesuai dengan kebutuhan keluarga Anda.</p>
+        </div>
+
+        <!-- Toggle Bulanan / Tahunan -->
+        <div style="display:flex;justify-content:center;margin-bottom:36px;">
+          <div role="group" aria-label="Pilihan periode tagihan" style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius-pill);box-shadow:var(--shadow-xs);">
+            <button type="button" class="btn btn-primary btn-sm" id="toggle-monthly" aria-pressed="true">Bulanan</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="toggle-yearly" aria-pressed="false">Tahunan (hemat 2 bulan)</button>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Paket Penyimpanan -->
+        <div class="grid grid-4" id="family-storage-grid"></div>
+
+        <!-- Blok Privasi -->
+        <div class="card" style="max-width:860px;margin:48px auto 0;background:var(--c-surface);">
+          <div class="card-body" style="padding:32px;">
+            <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+              <div style="width:48px;height:48px;border-radius:12px;background:var(--c-primary-light);color:var(--c-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div style="flex:1 1 260px;min-width:0;">
+                <h3 style="font-size:1.35rem;margin-bottom:14px;color:var(--c-ink);">Mengapa Privasi Penting untuk Kenangan Keluarga</h3>
+                <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--c-muted);font-size:0.95rem;">
+                  <li>Foto dan video dienkripsi sebelum meninggalkan perangkat Anda.</li>
+                  <li>Data Anda tidak dipindai untuk iklan dan tidak dipakai untuk melatih AI.</li>
+                  <li>Anda memegang kendali penuh dan bisa menghapus data kapan saja.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pertanyaan Umum -->
+        <div style="max-width:860px;margin:48px auto 0;">
+          <h3 style="font-size:1.5rem;text-align:center;margin-bottom:24px;color:var(--c-ink);">Pertanyaan Umum</h3>
+          <div class="faq-grid" style="grid-template-columns:1fr;gap:16px;">
+            <div class="faq-item">
+              <h4 class="faq-question">Apakah data saya benar-benar aman?</h4>
+              <p class="faq-answer">Foto dan video dienkripsi sebelum meninggalkan perangkat dan saat tersimpan. Akses sepenuhnya berada dalam kendali Anda, sehingga hanya Anda dan anggota keluarga yang Anda izinkan yang dapat membukanya.</p>
+            </div>
+            <div class="faq-item">
+              <h4 class="faq-question">Apakah bisa naik atau turun paket?</h4>
+              <p class="faq-answer">Ya, perubahan paket bisa dilakukan kapan saja sesuai kebutuhan keluarga Anda, dan selisih biaya akan dihitung secara proporsional.</p>
+            </div>
+            <div class="faq-item">
+              <h4 class="faq-question">Bagaimana jika kuota penuh?</h4>
+              <p class="faq-answer">Anda akan menerima peringatan ketika pemakaian mencapai 80 persen dan 95 persen. Jika kuota penuh, unggahan baru akan dihentikan sementara sampai ruang tersedia kembali atau paket dinaikkan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>
@@ -188,6 +248,122 @@
       } else {
         weddingGrid.innerHTML = weddingPackages.map(p => renderPackageCard(p, p.name === "Wedding Signature")).join("");
       }
+
+      // Bagian Paket Penyimpanan Keluarga yang Privat
+      const familyPlans = [
+        {
+          id: "starter",
+          name: "Starter",
+          quota: "10 GB",
+          monthlyPrice: 9900,
+          yearlyPrice: 99000,
+          desc: "Mulai menyimpan kenangan dengan aman. Cocok untuk backup foto pilihan dari HP Anda.",
+          features: [
+            "Backup foto dan video dari HP",
+            "Enkripsi saat disimpan",
+            "Akses dari web dan aplikasi"
+          ],
+          featured: false
+        },
+        {
+          id: "basic",
+          name: "Basic",
+          quota: "50 GB",
+          monthlyPrice: 29900,
+          yearlyPrice: 299000,
+          desc: "Ruang yang cukup untuk kenangan satu keluarga kecil, dari tahun ke tahun.",
+          features: [
+            "Semua fitur Starter",
+            "Resolusi asli tanpa kompresi",
+            "Riwayat versi file 7 hari"
+          ],
+          featured: false
+        },
+        {
+          id: "plus",
+          name: "Plus",
+          quota: "200 GB",
+          monthlyPrice: 79900,
+          yearlyPrice: 799000,
+          desc: "Pilihan terbaik untuk keluarga yang aktif memotret dan merekam. Dibagi bersama pasangan dan anak.",
+          features: [
+            "Semua fitur Basic",
+            "Berbagi kuota dengan 2 anggota keluarga",
+            "Riwayat versi file 30 hari"
+          ],
+          featured: true
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          quota: "1 TB",
+          monthlyPrice: 349000,
+          yearlyPrice: 3490000,
+          desc: "Arsip keluarga besar yang tidak ingin kehilangan satu pun momen. Tersedia untuk hingga 5 anggota keluarga.",
+          features: [
+            "Semua fitur Plus",
+            "Berbagi kuota dengan 5 anggota keluarga",
+            "Riwayat versi file 1 tahun",
+            "Pemulihan data prioritas",
+            "Dukungan langsung melalui WhatsApp"
+          ],
+          featured: false
+        }
+      ];
+
+      const familyGrid = document.getElementById("family-storage-grid");
+      const toggleMonthly = document.getElementById("toggle-monthly");
+      const toggleYearly = document.getElementById("toggle-yearly");
+      let billingMode = "monthly";
+
+      function renderFamilyStorage() {
+        const isYearly = billingMode === "yearly";
+        familyGrid.innerHTML = familyPlans.map(plan => {
+          const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
+          const periodText = isYearly ? "per tahun" : "per bulan";
+          const regUrl = `register.html?plan=${encodeURIComponent(plan.id)}&billing=${encodeURIComponent(billingMode)}`;
+
+          return `
+            <div class="pricing-card ${plan.featured ? 'featured' : ''}">
+              ${plan.featured ? '<span class="pricing-ribbon">Paling Diminati</span>' : ''}
+              <h3 class="pricing-name">${window.escapeHtml(plan.name)}</h3>
+              <div style="font-size:0.95rem;font-weight:600;color:var(--c-accent);margin-bottom:4px;">Kuota ${window.escapeHtml(plan.quota)}</div>
+              <div class="pricing-price-wrap">
+                <div class="pricing-price">${formatPaketHarga(price)}</div>
+                <div class="pricing-period">${periodText}</div>
+              </div>
+              <p style="font-size:0.9rem;color:var(--c-muted);margin-bottom:20px;line-height:1.55;">${window.escapeHtml(plan.desc)}</p>
+              <ul class="pricing-features">
+                ${plan.features.map(f => `
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>${window.escapeHtml(f)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+              <div style="margin-top:auto;">
+                <a href="${regUrl}" class="btn ${plan.featured ? 'btn-primary' : 'btn-secondary'}" style="width:100%;">
+                  Pilih ${window.escapeHtml(plan.name)}
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function setBillingMode(mode) {
+        billingMode = mode;
+        const isYearly = mode === "yearly";
+        toggleMonthly.className = isYearly ? "btn btn-ghost btn-sm" : "btn btn-primary btn-sm";
+        toggleYearly.className = isYearly ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm";
+        toggleMonthly.setAttribute("aria-pressed", String(!isYearly));
+        toggleYearly.setAttribute("aria-pressed", String(isYearly));
+        renderFamilyStorage();
+      }
+
+      toggleMonthly.addEventListener("click", () => setBillingMode("monthly"));
+      toggleYearly.addEventListener("click", () => setBillingMode("yearly"));
+      renderFamilyStorage();
     });
   </script>
 </body>

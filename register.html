@@ -22,6 +22,7 @@
 
       <div class="card" style="box-shadow:var(--shadow-hover);">
         <div class="card-body" style="padding:32px;">
+          <div id="selected-plan-banner" style="display:none;padding:12px 16px;margin-bottom:20px;background:var(--c-primary-light);border:1px solid var(--c-line);border-radius:var(--radius-sm);font-size:0.9rem;color:var(--c-ink);"></div>
           <form id="reg-form" novalidate>
             <div class="form-group">
               <label class="form-label" for="reg-name">Nama Lengkap *</label>
@@ -90,6 +91,23 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       if (window.auth.redirectIfLoggedIn()) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const selectedPlan = (urlParams.get("plan") || "").toLowerCase();
+      const selectedBilling = (urlParams.get("billing") || "monthly").toLowerCase();
+      const planBanner = document.getElementById("selected-plan-banner");
+      const PLAN_LABELS = {
+        starter: { name: "Starter", quota: "10 GB", monthly: "Rp9.900 / bulan", yearly: "Rp99.000 / tahun" },
+        basic: { name: "Basic", quota: "50 GB", monthly: "Rp29.900 / bulan", yearly: "Rp299.000 / tahun" },
+        plus: { name: "Plus", quota: "200 GB", monthly: "Rp79.900 / bulan", yearly: "Rp799.000 / tahun" },
+        pro: { name: "Pro", quota: "1 TB", monthly: "Rp349.000 / bulan", yearly: "Rp3.490.000 / tahun" }
+      };
+      if (planBanner && PLAN_LABELS[selectedPlan]) {
+        const info = PLAN_LABELS[selectedPlan];
+        const priceLabel = selectedBilling === "yearly" ? info.yearly : info.monthly;
+        planBanner.innerHTML = `Paket penyimpanan terpilih: <strong>${window.escapeHtml(info.name)} (${window.escapeHtml(info.quota)})</strong> &middot; ${window.escapeHtml(priceLabel)}`;
+        planBanner.style.display = "block";
+      }
 
       const form = document.getElementById("reg-form");
       const nameInput = document.getElementById("reg-name");
