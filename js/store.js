@@ -1,5 +1,5 @@
 ;(function () {
-  const KEY = "momenin_data_v4";
+  const KEY = "momenin_data_v5";
 
   function normalizeEntity(entity) {
     if (!entity) return "";

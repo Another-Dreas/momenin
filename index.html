@@ -437,7 +437,7 @@
 
     function renderPaket() {
       const grid = document.getElementById("paket-grid");
-      const packages = window.store.getAll("packages").filter(p => p.active !== false);
+      const packages = window.store.getAll("packages").filter(p => p.active !== false).slice(0, 3);
       const session = window.auth?.getSession();
 
       if (!packages.length) {
@@ -446,19 +446,17 @@
       }
 
       grid.innerHTML = packages.map((p, idx) => {
-        const isFeatured = idx === 1;
-        const targetUrl = session ? `app/pemesanan.html?packageId=${p.id}` : `login.html?next=${encodeURIComponent('app/pemesanan.html?packageId=' + p.id)}`;
+        const isFeatured = p.featured === true || idx === 1;
+        const orderQuery = `app/pemesanan.html?package=${encodeURIComponent(p.name)}&packageId=${encodeURIComponent(p.id)}`;
+        const targetUrl = session ? orderQuery : `login.html?next=${encodeURIComponent(orderQuery)}`;
 
         return `
           <div class="pricing-card ${isFeatured ? 'featured' : ''}">
             ${isFeatured ? '<span class="pricing-ribbon">Paling Diminati</span>' : ''}
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="badge badge-outline" style="font-size:0.75rem;">Dokumentasi Penuh</span>
-            </div>
             <h3 class="pricing-name">${window.escapeHtml(p.name)}</h3>
             <div class="pricing-price-wrap">
               <div class="pricing-price">${window.formatRupiah(p.priceIdr)}</div>
-              <div class="pricing-period">Per satu rangkaian acara</div>
+              <div class="pricing-period">${window.escapeHtml(p.periodLabel || 'per acara')}</div>
             </div>
             <ul class="pricing-features">
               ${(p.features || []).map(f => `

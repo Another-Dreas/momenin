@@ -79,10 +79,23 @@
       <!-- File Manager Explorer -->
       <div class="card" style="box-shadow:var(--shadow-soft);">
         <div class="card-body" style="padding:24px;">
-          <h4 style="font-size:1.2rem;margin-bottom:16px;color:var(--c-ink);">Folder & Arsip Berkas</h4>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <h4 style="font-size:1.2rem;margin:0;color:var(--c-ink);">Folder &amp; Arsip Berkas</h4>
+            <span style="font-size:0.82rem;color:var(--c-muted);">Klik folder untuk membuka, klik foto untuk pratinjau</span>
+          </div>
+          <nav id="storage-breadcrumb" aria-label="Navigasi folder" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:var(--radius-sm);margin-bottom:16px;font-size:0.9rem;"></nav>
           <div id="folder-tree" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Popup Pratinjau Foto -->
+  <div class="lightbox" id="storage-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Penyimpanan">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="storage-lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="storage-lightbox-img">
+      <div class="lightbox-caption" id="storage-lightbox-caption"></div>
     </div>
   </div>
 
@@ -105,13 +118,70 @@
       const usedText = document.getElementById("used-text");
       const quotaText = document.getElementById("quota-text");
       const freeUpgrade = document.getElementById("free-upgrade");
+      const breadcrumbEl = document.getElementById("storage-breadcrumb");
       const folderTree = document.getElementById("folder-tree");
       const uploadBtn = document.getElementById("upload-btn");
       const fileUploadInput = document.getElementById("file-upload");
       const newFolderBtn = document.getElementById("new-folder-btn");
+      const lightbox = document.getElementById("storage-lightbox");
+      const lightboxImg = document.getElementById("storage-lightbox-img");
+      const lightboxCaption = document.getElementById("storage-lightbox-caption");
+      const lightboxClose = document.getElementById("storage-lightbox-close");
 
       let currentQuotaBytes = 0;
       let currentUsedBytes = 0;
+      let currentFolderId = null;
+      const sessionObjectUrls = {};
+
+      const DEMO_PREVIEW_MAP = {
+        "undangan.jpg": "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&h=600&fit=crop&auto=format&q=80",
+        "keluarga.jpg": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&h=600&fit=crop&auto=format&q=80",
+        "seminar.jpg": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=900&h=600&fit=crop&auto=format&q=80"
+      };
+      const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&h=600&fit=crop&auto=format&q=80";
+
+      function openPhotoPreview(file) {
+        if (file.type && file.type.startsWith("video/")) {
+          window.ui.openDialog({
+            title: window.escapeHtml(file.fileName),
+            bodyHTML: `
+              <div style="text-align:center;padding:16px 8px;">
+                <div style="width:56px;height:56px;border-radius:50%;background:var(--c-bg);border:1px solid var(--c-line);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <p style="margin-bottom:6px;font-weight:600;color:var(--c-ink);">${window.escapeHtml(file.fileName)}</p>
+                <p style="font-size:0.88rem;color:var(--c-muted);margin:0;">Ukuran: ${formatSize(file.sizeBytes)} &middot; Pratinjau pemutar video hanya simulasi di versi demo.</p>
+              </div>
+            `,
+            confirmLabel: "Tutup",
+            hideCancel: true
+          });
+          return;
+        }
+
+        const src = sessionObjectUrls[file.id]
+          || DEMO_PREVIEW_MAP[String(file.fileName || "").toLowerCase()]
+          || FALLBACK_IMAGE;
+
+        lightboxImg.src = src;
+        lightboxImg.alt = file.fileName || "Pratinjau foto";
+        lightboxCaption.innerHTML = `<strong>${window.escapeHtml(file.fileName)}</strong> &middot; ${formatSize(file.sizeBytes)}${file.createdAt ? " &middot; " + window.escapeHtml(file.createdAt) : ""}`;
+        lightbox.classList.add("open");
+      }
+
+      function closePhotoPreview() {
+        lightbox.classList.remove("open");
+      }
+
+      lightboxClose.addEventListener("click", closePhotoPreview);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closePhotoPreview();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
+          closePhotoPreview();
+        }
+      });
 
       function formatSize(bytes) {
         if (!bytes || bytes === 0) return "0 MB";
@@ -122,6 +192,53 @@
         return mb.toFixed(1) + " MB";
       }
 
+      function getFolderTrail(folders, folderId) {
+        const trail = [];
+        let cursor = folderId;
+        const visited = new Set();
+        while (cursor && !visited.has(cursor)) {
+          visited.add(cursor);
+          const found = folders.find(f => f.id === cursor);
+          if (!found) break;
+          trail.unshift(found);
+          cursor = found.parentId || null;
+        }
+        return trail;
+      }
+
+      function renderBreadcrumb(folders) {
+        const trail = getFolderTrail(folders, currentFolderId);
+        let parts = [];
+
+        if (!trail.length) {
+          parts.push(`<span style="font-weight:600;color:var(--c-ink);">Penyimpanan Saya</span>`);
+        } else {
+          parts.push(`<button type="button" class="btn btn-ghost btn-sm" data-nav-folder="" style="padding:4px 10px;">Penyimpanan Saya</button>`);
+          trail.forEach((fol, idx) => {
+            parts.push(`<span style="color:var(--c-muted);">/</span>`);
+            if (idx === trail.length - 1) {
+              parts.push(`<span style="font-weight:600;color:var(--c-ink);word-break:break-word;">${window.escapeHtml(fol.name)}</span>`);
+            } else {
+              parts.push(`<button type="button" class="btn btn-ghost btn-sm" data-nav-folder="${fol.id}" style="padding:4px 10px;">${window.escapeHtml(fol.name)}</button>`);
+            }
+          });
+        }
+
+        const currentFolder = trail.length ? trail[trail.length - 1] : null;
+        const backHtml = currentFolder
+          ? `<button type="button" class="btn btn-secondary btn-sm" data-nav-folder="${currentFolder.parentId || ""}" style="margin-left:auto;">&larr; Kembali</button>`
+          : "";
+
+        breadcrumbEl.innerHTML = parts.join("") + backHtml;
+        breadcrumbEl.querySelectorAll("[data-nav-folder]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-nav-folder");
+            currentFolderId = target ? target : null;
+            renderStorage();
+          });
+        });
+      }
+
       function renderStorage() {
         const subs = window.store.getAll("subscriptions").filter(s => s.userId === userId);
         const storagePlans = window.store.getAll("storagePlans");
@@ -130,6 +247,11 @@
 
         const files = window.store.getAll("files").filter(f => f.userId === userId);
         const folders = window.store.getAll("folders").filter(f => f.userId === userId);
+
+        // Jika folder aktif sudah terhapus, kembali ke root
+        if (currentFolderId && !folders.some(f => f.id === currentFolderId)) {
+          currentFolderId = null;
+        }
 
         currentUsedBytes = files.reduce((sum, f) => sum + (f.sizeBytes || 0), 0);
         currentQuotaBytes = plan ? (plan.quotaBytes || 0) : 0;
@@ -148,60 +270,98 @@
           freeUpgrade.style.display = "none";
         }
 
-        // Render Tree
-        if (!folders.length && !files.length) {
-          folderTree.innerHTML = '<p style="color:var(--c-muted);text-align:center;padding:32px;">Belum ada folder atau file yang diunggah. Buat folder baru atau unggah file untuk memulai.</p>';
+        renderBreadcrumb(folders);
+
+        const visibleFolders = folders.filter(fol => (fol.parentId || null) === currentFolderId);
+        const visibleFiles = files.filter(f => (f.folderId || null) === currentFolderId);
+
+        if (!visibleFolders.length && !visibleFiles.length) {
+          folderTree.innerHTML = `<p style="color:var(--c-muted);text-align:center;padding:32px;margin:0;">${currentFolderId ? "Folder ini masih kosong. Buat subfolder baru atau unggah berkas di sini." : "Belum ada folder atau file yang diunggah. Buat folder baru atau unggah file untuk memulai."}</p>`;
           return;
         }
 
         let html = "";
 
-        // Root files and folders
-        folders.forEach(fol => {
-          const folderFiles = files.filter(f => f.folderId === fol.id);
+        // Subfolder di direktori aktif (klik untuk masuk seperti Drive)
+        visibleFolders.forEach(fol => {
+          const childFolderCount = folders.filter(cf => cf.parentId === fol.id).length;
+          const childFileCount = files.filter(f => f.folderId === fol.id).length;
+          const itemLabel = [
+            childFolderCount ? `${childFolderCount} folder` : "",
+            `${childFileCount} file`
+          ].filter(Boolean).join(", ");
+
           html += `
-            <div style="border:1px solid var(--c-line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:8px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--c-bg);">
-                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2-2h9a2 2 0 0 1 2 2z"/></svg>
-                  <strong style="word-break:break-word;">${window.escapeHtml(fol.name)}</strong>
-                  <span style="font-size:0.8rem;color:var(--c-muted);white-space:nowrap;">(${folderFiles.length} file)</span>
-                </div>
-                <button type="button" class="btn btn-ghost btn-sm" style="color:var(--c-danger);" data-del-folder="${fol.id}" title="Hapus Folder">Hapus</button>
+            <div data-open-folder="${fol.id}" role="button" tabindex="0" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:var(--radius-sm);cursor:pointer;transition:border-color 150ms ease, background 150ms ease;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 180px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2-2h9a2 2 0 0 1 2 2z"/></svg>
+                <strong style="word-break:break-word;color:var(--c-ink);">${window.escapeHtml(fol.name)}</strong>
+                <span style="font-size:0.8rem;color:var(--c-muted);white-space:nowrap;">(${itemLabel})</span>
               </div>
-              <div style="padding:8px 16px;">
-                ${folderFiles.length ? folderFiles.map(f => renderFileRow(f)).join("") : '<div style="font-size:0.85rem;color:var(--c-muted);padding:8px 0;">Folder kosong</div>'}
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <button type="button" class="btn btn-secondary btn-sm" data-enter-folder="${fol.id}">Buka</button>
+                <button type="button" class="btn btn-ghost btn-sm" style="color:var(--c-danger);" data-del-folder="${fol.id}" title="Hapus Folder">Hapus</button>
               </div>
             </div>
           `;
         });
 
-        // Files without folder
-        const rootFiles = files.filter(f => !f.folderId);
-        if (rootFiles.length) {
+        // Berkas di direktori aktif
+        if (visibleFiles.length) {
           html += `
-            <div style="border:1px solid var(--c-line);border-radius:var(--radius-sm);padding:8px 16px;margin-top:8px;">
-              <div style="font-size:0.85rem;font-weight:600;color:var(--c-muted);margin-bottom:6px;">Berkas Utama (Root)</div>
-              ${rootFiles.map(f => renderFileRow(f)).join("")}
+            <div style="border:1px solid var(--c-line);border-radius:var(--radius-sm);padding:4px 16px;${visibleFolders.length ? "margin-top:4px;" : ""}">
+              ${visibleFiles.map(f => renderFileRow(f)).join("")}
             </div>
           `;
         }
 
         folderTree.innerHTML = html;
 
-        // Attach action handlers
+        // Buka folder saat diklik (atau tekan Enter/Space)
+        folderTree.querySelectorAll("[data-open-folder]").forEach(row => {
+          const openFolder = () => {
+            currentFolderId = row.getAttribute("data-open-folder");
+            renderStorage();
+          };
+          row.addEventListener("click", openFolder);
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openFolder();
+            }
+          });
+        });
+
+        folderTree.querySelectorAll("[data-enter-folder]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            currentFolderId = btn.getAttribute("data-enter-folder");
+            renderStorage();
+          });
+        });
+
+        // Hapus folder rekursif
+        function collectDescendantFolderIds(rootId) {
+          const ids = [rootId];
+          folders.filter(f => f.parentId === rootId).forEach(child => {
+            ids.push(...collectDescendantFolderIds(child.id));
+          });
+          return ids;
+        }
+
         folderTree.querySelectorAll("[data-del-folder]").forEach(btn => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             const folId = btn.getAttribute("data-del-folder");
             window.ui.openDialog({
               title: "Hapus Folder",
-              bodyHTML: "<p>Apakah Anda yakin ingin menghapus folder ini beserta berkas di dalamnya?</p>",
+              bodyHTML: "<p>Apakah Anda yakin ingin menghapus folder ini beserta seluruh subfolder dan berkas di dalamnya?</p>",
               confirmLabel: "Hapus Folder",
               isDanger: true,
               onConfirm: () => {
-                window.store.remove("folders", folId);
-                // Also remove child files
-                files.filter(f => f.folderId === folId).forEach(f => window.store.remove("files", f.id));
+                const targetIds = collectDescendantFolderIds(folId);
+                targetIds.forEach(id => window.store.remove("folders", id));
+                files.filter(f => targetIds.includes(f.folderId)).forEach(f => window.store.remove("files", f.id));
                 window.ui.showToast("Folder berhasil dihapus.", "success");
                 renderStorage();
                 return true;
@@ -210,8 +370,25 @@
           });
         });
 
+        // Klik file untuk popup pratinjau foto
+        folderTree.querySelectorAll("[data-preview-file]").forEach(el => {
+          const triggerPreview = () => {
+            const fileId = el.getAttribute("data-preview-file");
+            const fileObj = visibleFiles.find(f => f.id === fileId);
+            if (fileObj) openPhotoPreview(fileObj);
+          };
+          el.addEventListener("click", triggerPreview);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              triggerPreview();
+            }
+          });
+        });
+
         folderTree.querySelectorAll("[data-del-file]").forEach(btn => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             const fileId = btn.getAttribute("data-del-file");
             window.ui.openDialog({
               title: "Hapus Berkas",
@@ -229,7 +406,8 @@
         });
 
         folderTree.querySelectorAll("[data-dl-file]").forEach(btn => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             const name = btn.getAttribute("data-dl-file");
             const type = btn.getAttribute("data-dl-type") || "image/jpeg";
             window.ui.downloadMockFile(name, type);
@@ -239,11 +417,16 @@
       }
 
       function renderFileRow(f) {
+        const isVideo = f.type && f.type.startsWith("video/");
+        const iconSvg = isVideo
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" style="flex-shrink:0;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`;
+
         return `
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--c-line);">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 180px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-              <span style="font-weight:500;word-break:break-word;">${window.escapeHtml(f.fileName)}</span>
+            <div data-preview-file="${f.id}" role="button" tabindex="0" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 180px;cursor:pointer;">
+              ${iconSvg}
+              <span style="font-weight:500;word-break:break-word;color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-line);text-underline-offset:3px;">${window.escapeHtml(f.fileName)}</span>
               <span style="font-size:0.82rem;color:var(--c-muted);white-space:nowrap;">${formatSize(f.sizeBytes)}</span>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -274,7 +457,7 @@
             }
             window.store.create("folders", {
               userId: userId,
-              parentId: null,
+              parentId: currentFolderId,
               name: name
             });
             window.ui.showToast(`Folder "${name}" berhasil dibuat.`, "success");
@@ -312,14 +495,17 @@
         }
 
         fileList.forEach(file => {
-          window.store.create("files", {
+          const created = window.store.create("files", {
             userId: userId,
-            folderId: null,
+            folderId: currentFolderId,
             fileName: file.name,
             type: file.type || "image/jpeg",
             sizeBytes: file.size,
             createdAt: new Date().toISOString().split("T")[0]
           });
+          if (file.type && file.type.startsWith("image/")) {
+            sessionObjectUrls[created.id] = URL.createObjectURL(file);
+          }
         });
 
         window.ui.showToast(`${fileList.length} berkas berhasil diunggah ke cloud storage!`, "success");

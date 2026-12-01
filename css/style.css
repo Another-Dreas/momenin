@@ -1131,9 +1131,21 @@ textarea {
   }
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (min-width: 1024px) {
   .grid-4 {
     grid-template-columns: repeat(4, 1fr);
+  }
+  .grid-4 .pricing-card {
+    padding: 28px 22px;
+  }
+  .grid-4 .pricing-price {
+    font-size: 1.95rem;
   }
 }
 

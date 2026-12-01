@@ -120,8 +120,8 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="../js/data.js"></script>
-  <script src="../js/store.js"></script>
+  <script src="../js/data.js?v=3"></script>
+  <script src="../js/store.js?v=3"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/ui.js"></script>
   <script src="../js/layout.js"></script>
@@ -150,16 +150,21 @@
 
       const packages = window.store.getAll("packages");
 
-      // Check query param ?package=
+      // Check query param ?packageId= atau ?package=
       const urlParams = new URLSearchParams(window.location.search);
-      const preselectedPkgName = urlParams.get("package");
+      const preselectedPkgId = urlParams.get("packageId") || "";
+      const preselectedPkgName = urlParams.get("package") || "";
 
       function populatePackages() {
-        packageSelect.innerHTML = packages.map(p => `
-          <option value="${p.id}" data-price="${p.priceIdr}" ${p.name.toLowerCase() === (preselectedPkgName || "").toLowerCase() ? 'selected' : ''}>
-            ${window.escapeHtml(p.name)} — ${window.formatRupiah(p.priceIdr)}
-          </option>
-        `).join("");
+        packageSelect.innerHTML = packages.map(p => {
+          const isMatch = (preselectedPkgId && p.id === preselectedPkgId)
+            || (preselectedPkgName && p.name.toLowerCase() === preselectedPkgName.toLowerCase());
+          return `
+            <option value="${p.id}" data-price="${p.priceIdr}" ${isMatch ? 'selected' : ''}>
+              ${window.escapeHtml(p.name)} — ${window.formatRupiah(p.priceIdr)}
+            </option>
+          `;
+        }).join("");
         updatePriceSummary();
       }
 

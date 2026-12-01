@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Momenin — Pilihan Paket & Harga Layanan</title>
+  <title>Momenin — Pilihan Paket &amp; Harga Layanan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,36 +16,109 @@
     <section class="hero" style="padding:60px 0 72px;">
       <div class="container hero-inner" style="grid-template-columns:1fr;text-align:center;">
         <div style="max-width:760px;margin:0 auto;">
-          <span class="hero-pill">Struktur Harga Transparan</span>
-          <h1 class="hero-title" style="margin-bottom:16px;">Paket Dokumentasi & Cloud Storage</h1>
-          <p class="hero-desc" style="margin:0 auto;">Pilihan paket dokumentasi profesional dan kuota arsip digital personal untuk merawat kenangan berharga Anda selamanya.</p>
+          <h1 class="hero-title" style="margin-bottom:16px;">Paket Dokumentasi Foto &amp; Video</h1>
+          <p class="hero-desc" style="margin:0 auto;">Pilihan paket dokumentasi profesional untuk acara personal, keluarga, pernikahan, hingga kebutuhan event berskala besar.</p>
         </div>
       </div>
     </section>
 
-    <!-- KELOMPOK 1: PAKET DOKUMENTASI (SEKALI BAYAR) -->
-    <section class="section" id="section-dokumentasi">
+    <!-- BAGIAN 1: ACARA REGULER (3 PAKET) -->
+    <section class="section" id="section-reguler">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Dokumentasi Acara</span>
-          <h2 class="section-title">Paket Dokumentasi Lengkap</h2>
-          <p class="section-desc">Layanan foto dan album digital eksklusif untuk satu rangkaian acara istimewa Anda.</p>
+          <span class="section-eyebrow">Bagian 1</span>
+          <h2 class="section-title">Acara Reguler</h2>
+          <p class="section-desc">Cocok untuk acara kecil, ulang tahun, wisuda, seminar, hingga kegiatan sehari penuh.</p>
         </div>
 
-        <div class="grid grid-3" id="paket-dk-grid"></div>
+        <div class="grid grid-3" id="paket-reguler-grid"></div>
       </div>
     </section>
 
-    <!-- KELOMPOK 2: PAKET PERSONAL STORAGE (BULANAN) -->
-    <section class="section" style="background:var(--c-muted-bg);" id="section-storage">
+    <!-- BAGIAN 2: WEDDING & ACARA BESAR (4 PAKET + KORPORAT) -->
+    <section class="section" style="background:var(--c-muted-bg);" id="section-wedding">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Arsip Digital Mandiri</span>
-          <h2 class="section-title">Paket Cloud Storage Personal</h2>
-          <p class="section-desc">Penyimpanan cloud personal khusus untuk menyimpan file foto dan video keluarga Anda secara aman dan beresolusi penuh.</p>
+          <span class="section-eyebrow">Bagian 2</span>
+          <h2 class="section-title">Wedding &amp; Acara Besar</h2>
+          <p class="section-desc">Paket lengkap fotografi dan videografi sinematik untuk momen sakral pernikahan dan perayaan istimewa.</p>
         </div>
 
-        <div class="grid grid-4" id="paket-storage-grid"></div>
+        <div class="grid grid-4" id="paket-wedding-grid"></div>
+
+        <!-- Kartu Terpisah: Event Besar / Korporat -->
+        <div class="pricing-card" style="margin-top:32px;padding:32px 30px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;">
+            <div style="flex:1 1 320px;min-width:0;">
+              <h3 class="pricing-name" style="margin-bottom:6px;">Event Besar / Korporat</h3>
+              <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <span class="pricing-price" style="font-size:2rem;">mulai Rp5.000.000</span>
+                <span class="pricing-period" style="margin-top:0;">sesuai kebutuhan</span>
+              </div>
+              <ul class="pricing-features" style="margin-bottom:0;">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Penawaran disusun setelah briefing dan survei lokasi</span>
+                </li>
+              </ul>
+            </div>
+            <div style="flex-shrink:0;">
+              <a href="kontak.html" class="btn btn-primary btn-lg">Hubungi Kami</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD-ON -->
+    <section class="section" id="section-addon">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:36px;">
+          <span class="section-eyebrow">Layanan Tambahan</span>
+          <h2 class="section-title">Add-On</h2>
+          <p class="section-desc">Tambahan opsional yang dapat disesuaikan dengan kebutuhan acara Anda.</p>
+        </div>
+
+        <div class="card" style="max-width:860px;margin:0 auto;">
+          <div class="card-body" style="padding:28px 32px;">
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;">
+              <li style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--c-line-soft);">
+                <span style="font-weight:500;color:var(--c-ink);">Jam tambahan</span>
+                <span style="font-weight:600;color:var(--c-primary);">Rp300.000 per jam</span>
+              </li>
+              <li style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--c-line-soft);">
+                <span style="font-weight:500;color:var(--c-ink);">Fotografer tambahan</span>
+                <span style="font-weight:600;color:var(--c-primary);">Rp800.000 per orang per hari</span>
+              </li>
+              <li style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--c-line-soft);">
+                <span style="font-weight:500;color:var(--c-ink);">Album cetak tambahan</span>
+                <span style="font-weight:600;color:var(--c-primary);">mulai Rp650.000 (tergantung ukuran)</span>
+              </li>
+              <li style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--c-line-soft);">
+                <span style="font-weight:500;color:var(--c-ink);">Drone</span>
+                <span style="font-weight:600;color:var(--c-primary);">Rp1.000.000 (bergantung izin lokasi)</span>
+              </li>
+              <li style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+                <span style="font-weight:500;color:var(--c-ink);">Live streaming</span>
+                <span style="font-weight:600;color:var(--c-primary);">Rp1.500.000</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATATAN KEBIJAKAN -->
+    <section class="section" style="padding-top:0;" id="section-kebijakan">
+      <div class="container">
+        <div style="max-width:860px;margin:0 auto;padding:28px 32px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius-card);">
+          <h3 style="font-size:1.3rem;margin-bottom:14px;color:var(--c-ink);">Catatan Kebijakan</h3>
+          <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--c-muted);font-size:0.94rem;">
+            <li>DP 30 sampai 50 persen saat booking, pelunasan paling lambat H-7 sebelum acara.</li>
+            <li>Paket wedding menggunakan kontrak tertulis.</li>
+            <li>Diskon 10 persen untuk pemesanan minimal 6 bulan sebelum tanggal acara.</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -53,8 +126,8 @@
   <footer id="site-footer"></footer>
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/store.js?v=3"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/layout.js"></script>
@@ -62,77 +135,58 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const session = window.auth.getSession();
-      const dkGrid = document.getElementById("paket-dk-grid");
-      const stGrid = document.getElementById("paket-storage-grid");
+      const regulerGrid = document.getElementById("paket-reguler-grid");
+      const weddingGrid = document.getElementById("paket-wedding-grid");
 
-      // 1. Render Paket Dokumentasi
       const allPackages = window.store.getAll("packages").filter(p => p.active !== false);
-      if (!allPackages.length) {
-        dkGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--c-muted);">Paket dokumentasi sedang dimuat.</p>';
-      } else {
-        dkGrid.innerHTML = allPackages.map((p, idx) => {
-          const isFeatured = idx === 1;
-          const targetUrl = session ? `app/pemesanan.html?packageId=${p.id}` : `login.html?next=${encodeURIComponent('app/pemesanan.html?packageId=' + p.id)}`;
 
-          return `
-            <div class="pricing-card ${isFeatured ? 'featured' : ''}">
-              ${isFeatured ? '<span class="pricing-ribbon">Paling Diminati</span>' : ''}
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="badge badge-outline" style="font-size:0.75rem;">Sekali Bayar</span>
-              </div>
-              <h3 class="pricing-name">${window.escapeHtml(p.name)}</h3>
-              <div class="pricing-price-wrap">
-                <div class="pricing-price">${window.formatRupiah(p.priceIdr)}</div>
-                <div class="pricing-period">Per satu rangkaian acara</div>
-              </div>
-              <ul class="pricing-features">
-                ${(p.features || []).map(f => `
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>${window.escapeHtml(f)}</span>
-                  </li>
-                `).join("")}
-              </ul>
-              <div style="margin-top:auto;">
-                <a href="${targetUrl}" class="btn ${isFeatured ? 'btn-primary' : 'btn-secondary'}" style="width:100%;">
-                  Pesan Layanan Ini
-                </a>
-              </div>
-            </div>
-          `;
-        }).join("");
+      function formatPaketHarga(amount) {
+        return "Rp" + Number(amount || 0).toLocaleString("id-ID");
       }
 
-      // 2. Render Paket Storage
-      const storagePlans = window.store.getAll("storagePlans").filter(sp => sp.active !== false);
-      if (!storagePlans.length) {
-        stGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--c-muted);">Paket storage sedang dimuat.</p>';
-      } else {
-        stGrid.innerHTML = storagePlans.map(sp => {
-          const isFree = sp.priceIdr === 0;
-          const targetUrl = session ? "app/paket-saya.html" : `login.html?next=${encodeURIComponent('app/paket-saya.html')}`;
+      function renderPackageCard(p, defaultFeatured) {
+        const isFeatured = p.featured === true || defaultFeatured;
+        const orderUrl = `app/pemesanan.html?package=${encodeURIComponent(p.name)}&packageId=${encodeURIComponent(p.id)}`;
+        const targetUrl = session ? orderUrl : `login.html?next=${encodeURIComponent(orderUrl)}`;
 
-          return `
-            <div class="card" style="padding:24px;text-align:center;background:var(--c-surface);">
-              <h3 class="card-title" style="font-size:1.4rem;margin-bottom:6px;">${window.escapeHtml(sp.name)}</h3>
-              <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:700;color:var(--c-ink);margin-bottom:4px;">
-                ${window.formatRupiah(sp.priceIdr)}
-                <span style="font-size:0.85rem;font-weight:400;color:var(--c-muted);">${isFree ? '' : '/bln'}</span>
-              </div>
-              <div style="font-size:0.95rem;color:var(--c-accent);font-weight:600;margin-bottom:16px;">
-                ${window.formatBytes(sp.quotaBytes)} Kuota
-              </div>
-              <p class="card-text" style="font-size:0.88rem;margin-bottom:24px;">
-                ${isFree ? 'Akses galeri dokumentasi tanpa upload berkas personal tambahan.' : 'Akses penuh unggah foto & video kenangan beresolusi asli.'}
-              </p>
-              <div style="margin-top:auto;">
-                <a href="${targetUrl}" class="btn ${isFree ? 'btn-secondary' : 'btn-primary'} btn-sm" style="width:100%;">
-                  ${isFree ? 'Pilih Paket' : 'Pilih Langganan'}
-                </a>
-              </div>
+        return `
+          <div class="pricing-card ${isFeatured ? 'featured' : ''}">
+            ${isFeatured ? '<span class="pricing-ribbon">Paling Diminati</span>' : ''}
+            <h3 class="pricing-name">${window.escapeHtml(p.name)}</h3>
+            <div class="pricing-price-wrap">
+              <div class="pricing-price">${formatPaketHarga(p.priceIdr)}</div>
+              <div class="pricing-period">${window.escapeHtml(p.periodLabel || 'per acara')}</div>
             </div>
-          `;
-        }).join("");
+            <ul class="pricing-features">
+              ${(p.features || []).map(f => `
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>${window.escapeHtml(f)}</span>
+                </li>
+              `).join("")}
+            </ul>
+            <div style="margin-top:auto;">
+              <a href="${targetUrl}" class="btn ${isFeatured ? 'btn-primary' : 'btn-secondary'}" style="width:100%;">
+                Pesan Paket Ini
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      const regulerPackages = allPackages.filter(p => p.group === "reguler");
+      const weddingPackages = allPackages.filter(p => p.group === "wedding");
+
+      if (!regulerPackages.length) {
+        regulerGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--c-muted);">Paket acara reguler sedang dimuat.</p>';
+      } else {
+        regulerGrid.innerHTML = regulerPackages.map(p => renderPackageCard(p, p.name === "Standar")).join("");
+      }
+
+      if (!weddingPackages.length) {
+        weddingGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--c-muted);">Paket wedding sedang dimuat.</p>';
+      } else {
+        weddingGrid.innerHTML = weddingPackages.map(p => renderPackageCard(p, p.name === "Wedding Signature")).join("");
       }
     });
   </script>
