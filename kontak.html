@@ -10,66 +10,165 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 
 <body>
   <header id="site-header"></header>
 
-  <main style="padding:48px 0 88px;">
-    <div class="container" style="max-width:760px;">
-      <div class="section-header" style="margin-bottom:36px;">
-        <span class="section-eyebrow">Komunikasi & Konsultasi</span>
+  <main class="kontak-page">
+    <div class="container kontak-container">
+      <div class="section-header" style="margin-bottom:40px;">
+        <span class="section-eyebrow">Komunikasi &amp; Konsultasi</span>
         <h1 class="section-title" style="font-size:2.4rem;">Hubungi Tim Momenin</h1>
         <p class="section-desc">Punya pertanyaan seputar dokumentasi atau ingin berdiskusi mengenai rencana acara
           spesial Anda? Silakan tinggalkan pesan melalui formulir di bawah.</p>
       </div>
 
-      <div class="card" style="box-shadow:var(--shadow-hover);margin-bottom:32px;">
-        <div class="card-body" style="padding:36px;">
-          <form id="kontak-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="kontak-name">Nama Lengkap *</label>
-              <input type="text" class="form-input" id="kontak-name" required placeholder="Nama lengkap Anda">
-              <span class="form-error" id="err-kontak-name" style="display:none;"></span>
-            </div>
+      <form id="kontak-form" class="kontak-editorial-form" novalidate>
+        <!-- Baris 1: Nama Lengkap * & Nomor WhatsApp * -->
+        <div class="grid grid-2" style="gap:24px;">
+          <div class="form-group">
+            <label class="form-label" for="kontak-name">Nama Lengkap *</label>
+            <input type="text" class="form-input" id="kontak-name" required placeholder="Nama lengkap Anda" aria-describedby="err-kontak-name">
+            <span class="form-error" id="err-kontak-name" style="display:none;"></span>
+          </div>
 
-            <div class="form-group">
-              <label class="form-label" for="kontak-email">Alamat Email *</label>
-              <input type="email" class="form-input" id="kontak-email" required placeholder="nama@email.com">
-              <span class="form-error" id="err-kontak-email" style="display:none;"></span>
-            </div>
+          <div class="form-group">
+            <label class="form-label" for="kontak-wa">Nomor WhatsApp *</label>
+            <input type="tel" class="form-input" id="kontak-wa" required placeholder="0812-3456-7890" aria-describedby="err-kontak-wa">
+            <span class="form-error" id="err-kontak-wa" style="display:none;"></span>
+          </div>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="kontak-pesan">Pesan Anda *</label>
-              <textarea class="form-textarea" id="kontak-pesan" rows="5" required
-                placeholder="Tuliskan pertanyaan, tanggal perkiraan, atau rencana acara Anda di sini..."></textarea>
-              <span class="form-error" id="err-kontak-pesan" style="display:none;"></span>
-            </div>
+        <!-- Baris 2: Alamat Email * & Jenis Layanan (Custom Dropdown) -->
+        <div class="grid grid-2" style="gap:24px;">
+          <div class="form-group">
+            <label class="form-label" for="kontak-email">Alamat Email *</label>
+            <input type="email" class="form-input" id="kontak-email" required placeholder="nama@email.com" aria-describedby="err-kontak-email">
+            <span class="form-error" id="err-kontak-email" style="display:none;"></span>
+          </div>
 
-            <div id="kontak-feedback"
-              style="display:none;padding:14px;background:rgba(40, 122, 85, 0.08);border:1px solid rgba(40, 122, 85, 0.25);border-radius:var(--radius-sm);font-size:0.92rem;color:var(--c-success);margin-bottom:20px;">
+          <div class="form-group">
+            <span class="form-label" id="lbl-service">Jenis Layanan</span>
+            <div class="custom-select-wrap" id="dropdown-service">
+              <input type="hidden" id="kontak-service" value="">
+              <button type="button" class="custom-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-service">
+                <span class="custom-select-value">Pilih jenis layanan...</span>
+                <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="custom-select-menu" role="listbox" aria-labelledby="lbl-service">
+                <button type="button" class="custom-select-option is-disabled" disabled>Pilih jenis layanan...</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Pernikahan">Pernikahan</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Prewedding">Prewedding</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Korporat">Korporat</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Keluarga">Keluarga</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Akademik">Akademik</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Lainnya">Lainnya</button>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
-              Kirim Pesan
+        <!-- Baris 3: Kebutuhan Dokumentasi (Custom Dropdown) & Lokasi / Kota Acara -->
+        <div class="grid grid-2" style="gap:24px;">
+          <div class="form-group">
+            <span class="form-label" id="lbl-needs">Kebutuhan Dokumentasi</span>
+            <div class="custom-select-wrap" id="dropdown-needs">
+              <input type="hidden" id="kontak-needs" value="">
+              <button type="button" class="custom-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-needs">
+                <span class="custom-select-value">Pilih kebutuhan...</span>
+                <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="custom-select-menu" role="listbox" aria-labelledby="lbl-needs">
+                <button type="button" class="custom-select-option is-disabled" disabled>Pilih kebutuhan...</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Paket Foto &amp; Video">Paket Foto &amp; Video</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Fotografi Saja">Fotografi Saja</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Videografi Saja">Videografi Saja</button>
+                <button type="button" class="custom-select-option" role="option" data-value="Konsultasi Terlebih Dahulu">Konsultasi Terlebih Dahulu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="kontak-location">Lokasi / Kota Acara</label>
+            <input type="text" class="form-input" id="kontak-location" placeholder="Contoh: Medan, Jakarta, atau Bali">
+          </div>
+        </div>
+
+        <!-- Baris 4: Tanggal Perkiraan Acara (Custom Date Picker) & Pesan Anda * -->
+        <div class="form-group">
+          <span class="form-label" id="lbl-date">Tanggal Perkiraan Acara</span>
+          <div class="custom-date-wrap" id="datepicker-event">
+            <input type="hidden" id="kontak-date" value="">
+            <button type="button" class="custom-date-trigger is-placeholder" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lbl-date">
+              <span class="custom-date-value">Pilih tanggal acara...</span>
+              <svg class="custom-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
             </button>
-          </form>
+            <div class="custom-date-popover" role="dialog" aria-label="Pilih Tanggal Perkiraan Acara">
+              <div class="cal-header">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Bulan sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="cal-month-title" id="cal-month-label"></div>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Bulan berikutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div class="cal-days" id="cal-days-grid"></div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-3" style="gap:16px;">
-        <div class="card" style="padding:20px;text-align:center;">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--c-ink);">Email Resmi</div>
-          <div style="font-size:0.9rem;color:var(--c-accent);">halo@momenin.id</div>
+        <div class="form-group">
+          <label class="form-label" for="kontak-pesan">Pesan Anda *</label>
+          <textarea class="form-textarea" id="kontak-pesan" rows="4" required
+            placeholder="Tuliskan detail rencana acara, perkiraan jumlah tamu, atau pertanyaan Anda di sini..." aria-describedby="err-kontak-pesan"></textarea>
+          <span class="form-error" id="err-kontak-pesan" style="display:none;"></span>
         </div>
-        <div class="card" style="padding:20px;text-align:center;">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--c-ink);">WhatsApp / Telepon</div>
-          <div style="font-size:0.9rem;color:var(--c-accent);">+62 812-3456-7890</div>
+
+        <div id="kontak-feedback"
+          style="display:none;padding:14px;background:rgba(40, 122, 85, 0.08);border:1px solid rgba(40, 122, 85, 0.25);border-radius:var(--radius-sm);font-size:0.92rem;color:var(--c-success);margin-bottom:20px;">
         </div>
-        <div class="card" style="padding:20px;text-align:center;">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--c-ink);">Studio Utama</div>
-          <div style="font-size:0.9rem;color:var(--c-muted);">Jakarta Selatan, Indonesia</div>
+
+        <button type="submit" class="btn btn-lg kontak-submit-btn" style="width:100%;margin-top:8px;">
+          Kirim Pesan
+        </button>
+        <p class="kontak-reply-note">Tim kami akan membalas melalui WhatsApp atau Email maksimal dalam 1x24 jam.</p>
+      </form>
+
+      <hr class="kontak-divider">
+
+      <div class="kontak-info-grid">
+        <div class="kontak-info-item">
+          <div class="kontak-info-label">Email Resmi</div>
+          <div class="kontak-info-value">
+            <a href="mailto:halo@momenin.id" class="kontak-info-link">halo@momenin.id</a>
+          </div>
+        </div>
+        <div class="kontak-info-item">
+          <div class="kontak-info-label">WhatsApp</div>
+          <div class="kontak-info-value">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="kontak-info-link">+62 812-3456-7890</a>
+          </div>
+        </div>
+        <div class="kontak-info-item">
+          <div class="kontak-info-label">Instagram</div>
+          <div class="kontak-info-value">
+            <a href="https://instagram.com/momenin.id" target="_blank" rel="noopener noreferrer" class="kontak-info-link">@momenin.id</a>
+          </div>
+        </div>
+        <div class="kontak-info-item">
+          <div class="kontak-info-label">Area Layanan</div>
+          <div class="kontak-info-value">Jakarta Selatan &amp; Sekitarnya</div>
         </div>
       </div>
     </div>
@@ -78,8 +177,8 @@
   <footer id="site-footer"></footer>
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/store.js?v=3"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/layout.js"></script>
@@ -88,15 +187,182 @@
     document.addEventListener("DOMContentLoaded", () => {
       const form = document.getElementById("kontak-form");
       const nameInput = document.getElementById("kontak-name");
+      const waInput = document.getElementById("kontak-wa");
       const emailInput = document.getElementById("kontak-email");
       const msgInput = document.getElementById("kontak-pesan");
       const errName = document.getElementById("err-kontak-name");
+      const errWa = document.getElementById("err-kontak-wa");
       const errEmail = document.getElementById("err-kontak-email");
       const errMsg = document.getElementById("err-kontak-pesan");
       const feedback = document.getElementById("kontak-feedback");
 
+      // Helper tutup semua popover kustom
+      function closeAllPopovers(exceptEl) {
+        document.querySelectorAll(".custom-select-wrap.is-open, .custom-date-wrap.is-open").forEach(el => {
+          if (el !== exceptEl) {
+            el.classList.remove("is-open");
+            const trig = el.querySelector("button");
+            if (trig) trig.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Custom Dropdown
+      const dropdownResetters = [];
+      function setupCustomDropdown(wrapId, placeholderText) {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        const hiddenInput = wrap.querySelector('input[type="hidden"]');
+        const trigger = wrap.querySelector(".custom-select-trigger");
+        const valueEl = wrap.querySelector(".custom-select-value");
+        const options = wrap.querySelectorAll(".custom-select-option[data-value]");
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !wrap.classList.contains("is-open");
+          closeAllPopovers(wrap);
+          wrap.classList.toggle("is-open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+
+        options.forEach(opt => {
+          opt.addEventListener("click", () => {
+            const val = opt.getAttribute("data-value");
+            hiddenInput.value = val;
+            valueEl.textContent = val;
+            trigger.classList.remove("is-placeholder");
+            options.forEach(o => o.classList.remove("is-selected"));
+            opt.classList.add("is-selected");
+            wrap.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        dropdownResetters.push(() => {
+          hiddenInput.value = "";
+          valueEl.textContent = placeholderText;
+          trigger.classList.add("is-placeholder");
+          options.forEach(o => o.classList.remove("is-selected"));
+        });
+      }
+
+      setupCustomDropdown("dropdown-service", "Pilih jenis layanan...");
+      setupCustomDropdown("dropdown-needs", "Pilih kebutuhan...");
+
+      // Custom Date Picker
+      const MONTHS_ID = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const dateWrap = document.getElementById("datepicker-event");
+      const dateHidden = document.getElementById("kontak-date");
+      const dateTrigger = dateWrap.querySelector(".custom-date-trigger");
+      const dateValueEl = dateWrap.querySelector(".custom-date-value");
+      const monthLabel = document.getElementById("cal-month-label");
+      const daysGrid = document.getElementById("cal-days-grid");
+      const prevBtn = document.getElementById("cal-prev");
+      const nextBtn = document.getElementById("cal-next");
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+      let selectedDate = null;
+
+      function formatHumanDate(d) {
+        return `${d.getDate()} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function formatIsoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function renderCalendar() {
+        monthLabel.textContent = `${MONTHS_ID[viewMonth]} ${viewYear}`;
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        let html = "";
+        for (let i = 0; i < firstDay; i++) {
+          html += `<span></span>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(viewYear, viewMonth, day);
+          cellDate.setHours(0, 0, 0, 0);
+          const isPast = cellDate < today;
+          const isToday = cellDate.getTime() === today.getTime();
+          const isSelected = selectedDate && cellDate.getTime() === selectedDate.getTime();
+
+          const classes = ["cal-day"];
+          if (isToday) classes.push("is-today");
+          if (isSelected) classes.push("is-selected");
+
+          html += `<button type="button" class="${classes.join(" ")}" data-day="${day}" ${isPast ? "disabled" : ""}>${day}</button>`;
+        }
+
+        daysGrid.innerHTML = html;
+        daysGrid.querySelectorAll(".cal-day:not(:disabled)").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const d = Number(btn.getAttribute("data-day"));
+            selectedDate = new Date(viewYear, viewMonth, d);
+            selectedDate.setHours(0, 0, 0, 0);
+            dateHidden.value = formatIsoDate(selectedDate);
+            dateValueEl.textContent = formatHumanDate(selectedDate);
+            dateTrigger.classList.remove("is-placeholder");
+            dateWrap.classList.remove("is-open");
+            dateTrigger.setAttribute("aria-expanded", "false");
+            renderCalendar();
+          });
+        });
+      }
+
+      dateTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dateWrap.classList.contains("is-open");
+        closeAllPopovers(dateWrap);
+        dateWrap.classList.toggle("is-open", willOpen);
+        dateTrigger.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) renderCalendar();
+      });
+
+      prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      dateWrap.querySelector(".custom-date-popover").addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+
+      document.addEventListener("click", () => closeAllPopovers(null));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllPopovers(null);
+      });
+
+      renderCalendar();
+
       function clearErrors() {
-        [errName, errEmail, errMsg].forEach(el => {
+        [errName, errWa, errEmail, errMsg].forEach(el => {
           el.style.display = "none";
           el.textContent = "";
         });
@@ -108,13 +374,20 @@
         clearErrors();
 
         const name = nameInput.value.trim();
+        const wa = waInput.value.trim();
         const email = emailInput.value.trim();
         const msg = msgInput.value.trim();
 
         let hasError = false;
         if (!name) {
-          errName.textContent = "Nama wajib diisi.";
+          errName.textContent = "Nama lengkap wajib diisi.";
           errName.style.display = "block";
+          hasError = true;
+        }
+
+        if (!wa || wa.replace(/\D/g, "").length < 9) {
+          errWa.textContent = "Nomor WhatsApp minimal 9 digit.";
+          errWa.style.display = "block";
           hasError = true;
         }
 
@@ -136,6 +409,12 @@
         feedback.style.display = "block";
         window.ui.showToast("Pesan Anda berhasil dikirim ke tim Momenin.", "success");
         form.reset();
+        dropdownResetters.forEach(fn => fn());
+        selectedDate = null;
+        dateHidden.value = "";
+        dateValueEl.textContent = "Pilih tanggal acara...";
+        dateTrigger.classList.add("is-placeholder");
+        renderCalendar();
       });
     });
   </script>

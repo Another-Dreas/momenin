@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header id="site-header"></header>
@@ -23,14 +23,14 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section portfolio-gallery-section">
       <div class="container">
         <!-- Filter Tabs / Pills -->
         <div class="filter-bar" style="justify-content:center;margin-bottom:40px;">
           <div id="portfolio-filter-pills" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
         </div>
 
-        <div class="grid grid-3" id="portfolio-grid">
+        <div class="portfolio-gallery" id="portfolio-grid">
           <!-- Populated from store -->
         </div>
       </div>
@@ -49,8 +49,8 @@
   <footer id="site-footer"></footer>
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/store.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/store.js?v=3"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/layout.js"></script>
@@ -96,27 +96,39 @@
 
         grid.innerHTML = filtered.map(m => {
           const proj = allProjects.find(p => p.id === m.projectId);
-          const caption = `${m.fileName} — ${proj ? proj.name : 'Dokumentasi Visual'}`;
+          const projectTitle = proj ? proj.name : "Dokumentasi Visual";
+          const isVideo = Boolean(m.type && m.type.startsWith("video/"));
+          const caption = `${projectTitle}${proj && proj.eventType ? " · " + proj.eventType : ""}`;
 
           return `
-            <div class="portfolio-card" data-img="${window.escapeHtml(m.image)}" data-caption="${window.escapeHtml(caption)}">
-              <div class="portfolio-img">
-                <img src="${window.escapeHtml(m.image)}" alt="${window.escapeHtml(m.fileName)}" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'placeholder-img\\'>Foto Dokumentasi</div>';" loading="lazy">
+            <article class="gallery-item" tabindex="0" role="button" aria-label="${window.escapeHtml(projectTitle)}" data-img="${window.escapeHtml(m.image)}" data-caption="${window.escapeHtml(caption)}">
+              <img src="${window.escapeHtml(m.image)}" alt="${window.escapeHtml(projectTitle)}" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'placeholder-img\\'>Foto Dokumentasi</div>';" loading="lazy">
+              ${isVideo ? `
+                <span class="gallery-video-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+              ` : ""}
+              <div class="gallery-overlay">
+                <div class="gallery-title">${window.escapeHtml(projectTitle)}</div>
+                <span class="gallery-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>Lihat Detail &rarr;</span>
+                </span>
               </div>
-              <div class="portfolio-info">
-                <div>
-                  <div class="portfolio-title">${window.escapeHtml(m.fileName)}</div>
-                  <div class="portfolio-type">${window.escapeHtml(proj ? proj.eventType : 'Dokumentasi Acara')}</div>
-                </div>
-                <span class="btn btn-ghost btn-sm" style="color:var(--c-accent);padding:4px 8px;">Perbesar &rarr;</span>
-              </div>
-            </div>
+            </article>
           `;
         }).join("");
 
-        grid.querySelectorAll(".portfolio-card").forEach(card => {
-          card.addEventListener("click", () => {
+        grid.querySelectorAll(".gallery-item").forEach(card => {
+          const triggerOpen = () => {
             openLightbox(card.getAttribute("data-img"), card.getAttribute("data-caption"));
+          };
+          card.addEventListener("click", triggerOpen);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              triggerOpen();
+            }
           });
         });
       }
