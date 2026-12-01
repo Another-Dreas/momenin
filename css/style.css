@@ -2554,3 +2554,192 @@ tr:hover td {
     font-size: 0.85rem;
   }
 }
+
+/* ================== PAKET SECTION BACKGROUNDS & STATIC DECORATIONS ================== */
+.paket-section-reguler,
+.paket-section-wedding,
+.paket-section-storage {
+  position: relative;
+  overflow: hidden;
+}
+
+.paket-section-reguler > .container,
+.paket-section-wedding > .container,
+.paket-section-storage > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.paket-section-reguler {
+  background: linear-gradient(180deg, #F7F1EC 0%, #F3E6E8 100%);
+}
+
+.paket-section-wedding {
+  background: linear-gradient(180deg, #F1EDF5 0%, #F7F1EC 100%);
+}
+
+.paket-section-storage {
+  background: linear-gradient(180deg, #F7F1EC 0%, #EEE8F2 100%);
+}
+
+/* Pola titik kecil lembut (opasitas 10%) sebagai tekstur latar Cloud Storage */
+.paket-section-storage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#3A1E3C 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paket-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--c-primary);
+}
+
+.paket-deco-leaf {
+  top: 20px;
+  left: 20px;
+  width: 140px;
+  height: 140px;
+  opacity: 0.15;
+}
+
+.paket-deco-bottom-line {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 28px;
+  opacity: 0.18;
+}
+
+.paket-deco-top-curve {
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 36px;
+  opacity: 0.15;
+}
+
+.paket-deco-flower {
+  right: 28px;
+  bottom: 24px;
+  width: 112px;
+  height: 112px;
+  opacity: 0.10;
+}
+
+.privacy-callout-wrap {
+  position: relative;
+  max-width: 860px;
+  margin: 48px auto 0;
+}
+
+.privacy-callout-box {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  border: 1px solid #D9CCE3;
+}
+
+.paket-deco-lock {
+  top: -18px;
+  right: -22px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.20;
+  z-index: 0;
+}
+
+@media (max-width: 899px) {
+  .paket-deco-leaf,
+  .paket-deco-flower,
+  .paket-deco-lock,
+  .card-deco {
+    display: none;
+  }
+}
+
+/* ================== PAKET CARD GRADIENTS & STATIC DECORATIONS ================== */
+.pricing-card > *:not(.pricing-ribbon):not(.card-deco) {
+  position: relative;
+  z-index: 1;
+}
+
+.card-deco {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--c-primary);
+}
+
+.card-deco--12 { opacity: 0.12; }
+.card-deco--15 { opacity: 0.15; }
+
+/* Acara Reguler */
+.card-pkg-mini {
+  background: linear-gradient(180deg, #F7F1EC 0%, #FFFDFB 48%, #FFFDFB 100%);
+}
+.card-pkg-standar {
+  background: linear-gradient(180deg, #F3E6E8 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-pkg-premium {
+  background: linear-gradient(180deg, #F1EDF5 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+
+/* Wedding & Acara Besar */
+.card-pkg-akad {
+  background: linear-gradient(180deg, #F7F1EC 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-pkg-essential {
+  background: linear-gradient(180deg, #F3E6E8 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-pkg-signature {
+  background: linear-gradient(180deg, #F1EDF5 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-pkg-grand {
+  background: linear-gradient(180deg, #F7F1EC 0%, #F1EDF5 28%, #FFFFFF 58%, #FFFFFF 100%);
+  border: 1.5px solid #C9A96E;
+}
+
+/* Cloud Storage Personal */
+.card-st-starter {
+  background: linear-gradient(180deg, #F7F1EC 0%, #FFFDFB 48%, #FFFDFB 100%);
+}
+.card-st-basic {
+  background: linear-gradient(180deg, #F3E6E8 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-st-plus {
+  background: linear-gradient(180deg, #F1EDF5 0%, #FFFFFF 48%, #FFFFFF 100%);
+}
+.card-st-pro {
+  background: linear-gradient(180deg, #F7F1EC 0%, #EEE8F2 28%, #FFFFFF 58%, #FFFFFF 100%);
+  border: 1.5px solid #C9A96E;
+}
+
+/* Tekstur pola titik lembut di bagian atas kartu Wedding Grand & Pro */
+.card-pkg-grand::before,
+.card-st-pro::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background-image: radial-gradient(#3A1E3C 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+}

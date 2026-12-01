@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <!-- Global Header via layout.js -->
@@ -299,8 +299,8 @@
   <div class="toast-container" id="toast-container"></div>
 
   <!-- Scripts -->
-  <script src="js/data.js?v=2"></script>
-  <script src="js/store.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/store.js?v=3"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/layout.js"></script>
@@ -445,17 +445,38 @@
         return;
       }
 
+      const CARD_THEMES = {
+        "Mini": {
+          cls: "card-pkg-mini",
+          svg: `<svg class="card-deco card-deco--15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 52C18 32 34 18 52 10"/><path d="M26 36C22 26 26 18 36 16C38 24 34 32 26 36Z"/><path d="M36 28C44 28 50 24 54 16C46 16 40 20 36 28Z"/></svg>`
+        },
+        "Standar": {
+          cls: "card-pkg-standar",
+          svg: `<svg class="card-deco card-deco--15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="38" cy="26" r="4"/><path d="M38 22C34 14 36 8 38 6C40 8 42 14 38 22Z"/><path d="M38 30C42 38 40 44 38 46C36 44 34 38 38 30Z"/><path d="M34 26C26 22 20 24 18 26C20 28 26 30 34 26Z"/><path d="M42 26C50 30 56 28 58 26C56 24 50 22 42 26Z"/></svg>`
+        },
+        "Premium": {
+          cls: "card-pkg-premium",
+          svg: `<svg class="card-deco card-deco--15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M14 48C26 42 38 30 54 12"/><path d="M22 44C32 36 42 26 50 18"/><circle cx="52" cy="14" r="2.2" fill="currentColor"/></svg>`
+        }
+      };
+
+      function formatPaketHarga(amount) {
+        return "Rp" + Number(amount || 0).toLocaleString("id-ID");
+      }
+
       grid.innerHTML = packages.map((p, idx) => {
         const isFeatured = p.featured === true || idx === 1;
+        const theme = CARD_THEMES[p.name] || { cls: "", svg: "" };
         const orderQuery = `app/pemesanan.html?package=${encodeURIComponent(p.name)}&packageId=${encodeURIComponent(p.id)}`;
         const targetUrl = session ? orderQuery : `login.html?next=${encodeURIComponent(orderQuery)}`;
 
         return `
-          <div class="pricing-card ${isFeatured ? 'featured' : ''}">
+          <div class="pricing-card ${theme.cls} ${isFeatured ? 'featured' : ''}">
+            ${theme.svg}
             ${isFeatured ? '<span class="pricing-ribbon">Paling Diminati</span>' : ''}
             <h3 class="pricing-name">${window.escapeHtml(p.name)}</h3>
             <div class="pricing-price-wrap">
-              <div class="pricing-price">${window.formatRupiah(p.priceIdr)}</div>
+              <div class="pricing-price">${formatPaketHarga(p.priceIdr)}</div>
               <div class="pricing-period">${window.escapeHtml(p.periodLabel || 'per acara')}</div>
             </div>
             <ul class="pricing-features">
