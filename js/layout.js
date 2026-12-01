@@ -45,9 +45,6 @@
           <li><a href="${prefix}layanan.html" class="header-nav-link" data-page="layanan.html"><span>Layanan</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
           <li><a href="${prefix}portofolio.html" class="header-nav-link" data-page="portofolio.html"><span>Portofolio</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
           <li><a href="${prefix}paket.html" class="header-nav-link" data-page="paket.html"><span>Paket</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
-          <li><a href="${prefix}app/proyek.html" class="header-nav-link" data-page="proyek.html"><span>Proyek Saya</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
-          <li><a href="${prefix}app/album.html" class="header-nav-link" data-page="album.html"><span>Album</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
-          <li><a href="${prefix}app/penyimpanan.html" class="header-nav-link" data-page="penyimpanan.html"><span>Penyimpanan</span><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
         </ul>`;
       rightHTML = `
         <div class="header-user dropdown">
@@ -152,16 +149,6 @@
             <div class="mobile-drawer-body">
               ${mainLinks}
             </div>
-
-            ${!session ? `
-            <div class="mobile-drawer-highlight">
-              <div class="highlight-title">Abadikan Momen Spesial</div>
-              <p class="highlight-desc">Dokumentasi profesional berstandar tinggi dengan galeri album digital privat.</p>
-              <a href="${prefix}paket.html" class="highlight-action">
-                <span>Pesan Layanan Sekarang</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
-            </div>` : ''}
 
             <div class="mobile-drawer-footer">
               ${rightHTML}
